@@ -113,21 +113,21 @@ CLAN_STATE_FILE = os.path.join(CURRENT_DIR, 'clan_state.json')
 GLORY_FILE = os.path.join(CURRENT_DIR, 'glory.json')
 TEAMS_DIR = os.path.join(CURRENT_DIR, 'teams')
 TOKEN_CACHE_TTL = 21600
-START_MATCH_INTERVAL = 0.15
-NEW_MATCH_DELAY = 0.005
+START_MATCH_INTERVAL = 0.05
+NEW_MATCH_DELAY = 0.001
 MAX_CONCURRENT_MATCHES = 0
 MAX_MATCH_DURATION = 1500
-MATCH_IDLE_TIMEOUT = 22.0
+MATCH_IDLE_TIMEOUT = 10.0
 EXP_REFRESH_INTERVAL = 30.0
 EXP_REFRESH_AFTER_MATCH_DELAY = 4.0
 MAX_CONSECUTIVE_PARSE_FAILURES = 5
 NON_MATCH_RECONNECT_DELAY = 0.1
 BR_MODE_ID = 1
 BR_MAP_ID = 1
-ANTI_AFK_MIN_INTERVAL = 1.8
-ANTI_AFK_MAX_INTERVAL = 3.5
-MATCH_SEARCH_TIMEOUT = 45.0
-MATCH_WATCHDOG_CHECK = 10.0
+ANTI_AFK_MIN_INTERVAL = 1.0
+ANTI_AFK_MAX_INTERVAL = 2.0
+MATCH_SEARCH_TIMEOUT = 22.0
+MATCH_WATCHDOG_CHECK = 5.0
 REGION_ROTATION_LIST = ['ID', 'SG', 'TH', 'MY', 'VN', 'PH']
 REGION_ROTATE_EVERY_N = 2
 MAX_SEARCH_ATTEMPTS = 12
@@ -164,14 +164,14 @@ USER_GAME_UID = ''
 CLAN_ID = ''
 AUTO_JOIN_CLAN = False
 TEAM_PEER_WAIT_TIMEOUT = 10.0
-TEAM_CREATE_WAIT = 0.2
-TEAM_INVITE_CYCLE_WAIT = 0.2
+TEAM_CREATE_WAIT = 0.08
+TEAM_INVITE_CYCLE_WAIT = 0.08
 TEAM_INVITE_MAX_TIME = 30.0
-TEAM_HEARTBEAT_INTERVAL = 0.8
+TEAM_HEARTBEAT_INTERVAL = 0.4
 TEAM_IDLE_ITERS_TEAM = 340
-TEAM_MEMBER_START_DELAY = 0.15
-TEAM_FINAL_WAIT = 0.1
-TEAM_READY_DELAY = 0.1
+TEAM_MEMBER_START_DELAY = 0.05
+TEAM_FINAL_WAIT = 0.03
+TEAM_READY_DELAY = 0.03
 _accept_friend_request = True
 DEBUG_TEAM_PACKETS = False
 
@@ -2786,7 +2786,7 @@ async def play_game(server_ip_port, thunder, sharma, udp_key, match_code, accoun
                     print_warning(f'[MATCH #{match_index}] Handshake timeout')
                     break
             elif ack_state == 'thunder_sharma_sent':
-                if (consecutive_resets >= 3 and (now - t0 >= 20.0)) or (now - last_activity > MATCH_IDLE_TIMEOUT):
+                if (consecutive_resets >= 2 and (now - t0 >= 8.0)) or (now - last_activity > MATCH_IDLE_TIMEOUT):
                     reason = f'UDP closed {int(now - t0)}s' if consecutive_resets >= 3 else 'UDP idle'
                     print_success(f'[MATCH #{match_index}] Finished naturally ({reason})')
                     completed = True
@@ -3522,7 +3522,7 @@ async def functional_battle_royale(addrs, starter_packet, account_region, client
                         continue
                     incomplete_since = None
                     now_t = time.time()
-                    if not ts.get('searching') or now_t - last_start_sent_at >= 12.0:
+                    if not ts.get('searching') or now_t - last_start_sent_at >= 4.0:
                         oid = current_account_data.get('account_id', own_id_num) if current_account_data else own_id_num
                         try:
                             rdy = ready_for_game(int(oid), current_key, current_iv, region=account_region)

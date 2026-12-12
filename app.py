@@ -102,20 +102,20 @@ BR_MAP_ID = 1
 TEAM_MODE = True
 TEAM_SIZE = 4
 TEAM_BOTS = 4
-START_MATCH_INTERVAL = 0.15
-NEW_MATCH_DELAY = 0.05
+START_MATCH_INTERVAL = 0.05
+NEW_MATCH_DELAY = 0.005
 MAX_MATCH_DURATION = 1500
-MATCH_IDLE_TIMEOUT = 30.0
+MATCH_IDLE_TIMEOUT = 10.0
 
 TEAM_PEER_WAIT_TIMEOUT = 10.0
-TEAM_CREATE_WAIT = 0.2
-TEAM_INVITE_CYCLE_WAIT = 0.2
+TEAM_CREATE_WAIT = 0.08
+TEAM_INVITE_CYCLE_WAIT = 0.08
 TEAM_INVITE_MAX_TIME = 30.0
-TEAM_HEARTBEAT_INTERVAL = 0.8
+TEAM_HEARTBEAT_INTERVAL = 0.4
 TEAM_IDLE_ITERS_TEAM = 120
-TEAM_MEMBER_START_DELAY = 0.15
-TEAM_FINAL_WAIT = 0.1
-TEAM_READY_DELAY = 0.1
+TEAM_MEMBER_START_DELAY = 0.05
+TEAM_FINAL_WAIT = 0.03
+TEAM_READY_DELAY = 0.03
 
 # AES & Keystreams
 AES_KEY = bytes([89, 103, 38, 116, 99, 37, 68, 69, 117, 104, 54, 37, 90, 99, 94, 56])
@@ -1954,7 +1954,7 @@ async def run_account_worker(account_data: dict, auth_uid: str, region_override:
             # Loop sending ready and match start without spamming active search
             last_start_at = 0.0
             while not bot_state.is_paused(uid_str):
-                if (time.time() - last_start_at) >= 12.0:
+                if (time.time() - last_start_at) >= 4.0:
                     try:
                         rdy = ready_for_game(int(account_id), key, iv, region=region)
                         if not writer.is_closing():
@@ -3755,9 +3755,9 @@ async def api_admin_settings(request):
         if "max_concurrent_matches" in body:
             br_engine.MAX_CONCURRENT_MATCHES = max(0, int(body["max_concurrent_matches"]))
         if "match_idle_timeout" in body:
-            br_engine.MATCH_IDLE_TIMEOUT = max(8.0, float(body["match_idle_timeout"]))
+            br_engine.MATCH_IDLE_TIMEOUT = max(5.0, float(body["match_idle_timeout"]))
         if "match_search_timeout" in body:
-            br_engine.MATCH_SEARCH_TIMEOUT = max(15.0, float(body["match_search_timeout"]))
+            br_engine.MATCH_SEARCH_TIMEOUT = max(10.0, float(body["match_search_timeout"]))
         if "token_cache_ttl" in body:
             v = max(300, int(body["token_cache_ttl"]))
             br_engine.TOKEN_CACHE_TTL = v

@@ -253,8 +253,8 @@ def _save_device_entry(uid_key: str, device_id: str, client_ip: str, dev_tuple: 
             pass
 
 
-def generate_random_name(prefix: str = "Mehedi") -> str:
-    clean_pfx = (prefix or "Mehedi").strip().rstrip("_")
+def generate_random_name(prefix: str = "rox") -> str:
+    clean_pfx = (prefix or "rox").strip().rstrip("_")
     chars = string.ascii_uppercase + string.digits
     suffix = "".join(random.choices(chars, k=5))
     return f"{clean_pfx}_{suffix}"
